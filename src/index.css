@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-neon-cyan: #b4d4ee;
+  --color-neon-pink: #f4c2c2;
+  --color-neon-yellow: #fdfd96;
+  --color-neon-blue: #b39eb5;
+  --color-neon-green: #77dd77;
+  --color-cyber-bg: #0f172a;
+  --color-cyber-card: rgba(30, 41, 59, 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cyber-bg text-white font-sans selection:bg-neon-cyan selection:text-black;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  .heading-styled {
+    @apply relative inline-block;
+  }
+
+  .heading-styled::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-12 h-1 bg-neon-cyan rounded-full transition-all duration-300;
+  }
+
+  .heading-styled:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-cyber-card backdrop-blur-md border border-white/10 shadow-xl rounded-3xl;
+  }
+
+  .neon-text-cyan {
+    @apply text-neon-cyan;
+  }
+
+  .neon-text-pink {
+    @apply text-neon-pink;
+  }
+
+  .tron-grid {
+    background-image: 
+      linear-gradient(to right, rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .data-stream {
+    background: linear-gradient(to bottom, transparent, var(--color-neon-cyan), transparent);
+    width: 1px;
+    height: 100px;
+    position: absolute;
+    animation: stream 3s linear infinite;
+  }
+
+  @keyframes stream {
+    0% { transform: translateY(-100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  .cyber-button {
+    @apply relative px-8 py-3 bg-neon-cyan/10 border border-neon-cyan/20 text-neon-cyan font-display font-semibold text-sm tracking-tight rounded-full transition-all duration-150 hover:bg-neon-cyan hover:text-slate-900;
+  }
+
+  .scanline {
+    display: none;
+  }
+
+  @keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
